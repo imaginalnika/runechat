@@ -1,6 +1,6 @@
 (ns dev
   (:require
-   electric-starter-app.main
+   fixionary.main
 
    #?(:clj [shadow.cljs.devtools.api :as shadow-cljs-compiler])
    #?(:clj [shadow.cljs.devtools.server :as shadow-cljs-compiler-server])
@@ -26,12 +26,12 @@
      (def server (ring/run-jetty
                    (-> ; ring middlewares – applied bottom up:
                      (fn [ring-request] ; 5. index page fallback
-                         (-> (ring-response/resource-response "index.dev.html" {:root "public/electric_starter_app"})
+                         (-> (ring-response/resource-response "index.dev.html" {:root "public/fixionary"})
                            (ring-response/content-type "text/html")))
                      (wrap-resource "public") ; 4. serve assets from disk.
                      (wrap-content-type) ; 3. boilerplate – to server assets with correct mime/type.
                      (electric-ring/wrap-electric-websocket ; 2. install Electric server.
-                       (fn [ring-request] (electric-starter-app.main/electric-boot ring-request))) ; boot server-side Electric process
+                       (fn [ring-request] (fixionary.main/electric-boot ring-request))) ; boot server-side Electric process
                      (wrap-params)) ; 1. boilerplate – parse request URL parameters.
                    {:host "0.0.0.0", :port 8080, :join? false
                     :configurator (fn [server] ; tune jetty
@@ -48,7 +48,7 @@
 #?(:cljs ; client entrypoint
    (defn ^:dev/after-load ^:export -main []
      (set! browser-process
-       ((electric-starter-app.main/electric-boot nil) ; boot client-side Electric process
+       ((fixionary.main/electric-boot nil) ; boot client-side Electric process
         #(js/console.log "Reactor success:" %)
         #(js/console.error "Reactor failure:" %)))))
 

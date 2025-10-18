@@ -1,7 +1,7 @@
-(ns electric-starter-app.main
+(ns fixionary.main
   (:require [hyperfiddle.electric3 :as e]
             [hyperfiddle.electric-dom3 :as dom]
-            [electric-starter-app.two-clocks :refer [TwoClocks]]))
+            [fixionary.two-clocks :refer [TwoClocks]]))
 
 (e/defn Main [ring-request]
   (e/client

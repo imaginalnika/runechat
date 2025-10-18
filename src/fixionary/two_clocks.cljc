@@ -1,4 +1,4 @@
-(ns electric-starter-app.two-clocks
+(ns fixionary.two-clocks
   (:require [hyperfiddle.electric3 :as e]
             [hyperfiddle.electric-dom3 :as dom]))
 
