@@ -16,3 +16,5 @@ node_modules
 /.dir-locals.el
 CLAUDE.md
 *~
+generate-image.sh
+resources/public/images/*
