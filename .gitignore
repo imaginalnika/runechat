@@ -18,3 +18,8 @@ CLAUDE.md
 *~
 generate-image.sh
 resources/public/images/*
+/archive/
+*#
+*.swp
+/claude-scripts
+/references/
