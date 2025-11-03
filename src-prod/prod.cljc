@@ -1,7 +1,7 @@
 (ns prod
   #?(:cljs (:require-macros [prod :refer [comptime-resource]]))
   (:require
-   fixionary.main
+   runechat.main
 
    #?(:clj [ring.adapter.jetty :as ring])
    #?(:clj [ring.util.response :as ring-response])
@@ -12,8 +12,7 @@
 
    #?(:clj clojure.edn)
    #?(:clj clojure.java.io)
-   #?(:clj [clojure.tools.logging :as log])
-   ))
+   #?(:clj [clojure.tools.logging :as log])))
 
 (defmacro comptime-resource [filename] (some-> filename clojure.java.io/resource slurp clojure.edn/read-string))
 
@@ -32,7 +31,7 @@
              {:host "0.0.0.0", :port 8080,
               :resources-path "public"
               ;; shadow-cljs build manifest path, to get the fingerprinted main.sha1.js file to ensure cache invalidation
-              :manifest-path "public/fixionary/js/manifest.edn"})]
+              :manifest-path "public/runechat/js/manifest.edn"})]
        (log/info (pr-str config))
        (assert (string? (:hyperfiddle/electric-user-version config)))
        (ring/run-jetty
@@ -40,7 +39,7 @@
            (wrap-prod-index-page config) ; defined below
            (wrap-resource (:resources-path config))
            (wrap-content-type)
-           (electric-ring/wrap-electric-websocket (fn [ring-request] (fixionary.main/electric-boot ring-request)))
+           (electric-ring/wrap-electric-websocket (fn [ring-request] (runechat.main/electric-boot ring-request)))
            (electric-ring/wrap-reject-stale-client config) ; ensures electric client and servers stays in sync.
            (wrap-params))
          {:host (:host config), :port (:port config), :join? false
@@ -60,7 +59,7 @@
 #?(:cljs ; client entrypoint
    (defn ^:export -main []
      ;; client-side electric process boot happens here
-     ((fixionary.main/electric-boot nil)  ; boot client-side Electric process
+     ((runechat.main/electric-boot nil)  ; boot client-side Electric process
       #(js/console.log "Reactor success:" %)
       #(js/console.error "Reactor failure:" %))))
 
@@ -91,7 +90,7 @@
      (fn [ring-req]
        (assert (string? (:resources-path config)))
        (assert (string? (:manifest-path config)))
-       (if-let [response (ring-response/resource-response (str (:resources-path config) "/fixionary/index.prod.html"))]
+       (if-let [response (ring-response/resource-response (str (:resources-path config) "/runechat/index.prod.html"))]
          (if-let [module (get-compiled-javascript-modules (:manifest-path config))]
            (-> (ring-response/response (template (slurp (:body response)) (merge config module)))
              (ring-response/content-type "text/html")
